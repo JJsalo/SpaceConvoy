@@ -23,7 +23,7 @@ namespace SpaceConvoy.Models
         public string Direction { get; set; }
         public int Velocity { get; set; }
         public Power Power { get; set; }
-        public Location Local { get; set; }
+        public Location Location { get; set; }
 
         public List<Resources> Resource_List { get; set; }
 
@@ -37,7 +37,7 @@ namespace SpaceConvoy.Models
             this.ConstructionMaterials = new ConstructionMaterials(100);
             this.ShipName = shipName;
             this.Health = 100;
-            this.Local = new Location(0, 0);
+            this.Location = new Location(0, 0);
 
            this.Resource_List = new List<Resources> { this.Power, this.Food, this.Crew, this.Colonists, this.ConstructionMaterials };
         }
@@ -64,7 +64,7 @@ namespace SpaceConvoy.Models
         {
             this.Food.Decrease(5);
             this.Power.Decrease(5);
-            this.Local.XCoord += 1;
+            this.Location.XCoord += 1;
 
         }
 
@@ -75,7 +75,7 @@ namespace SpaceConvoy.Models
 
         public void ToString()
         {
-            Console.WriteLine($"Location: {this.Local.XCoord}");
+            Console.WriteLine($"Location: {this.Location.XCoord},{this.Location.YCoord}");
         }
 
         public void ListSupplies()

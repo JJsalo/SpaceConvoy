@@ -1,4 +1,5 @@
 ﻿using System.Runtime.InteropServices;
+using System.Security.Cryptography.X509Certificates;
 using SpaceConvoy.Models;
 
 namespace SpaceConvoy
@@ -7,12 +8,10 @@ namespace SpaceConvoy
     {
         static void Main(string[] args)
         {
-            GameWorld.CreateShip("shipOne");
-            while (true)
-            {
-                
-                Turn.RunTurn();
-            }
+            RunGame.GameRun();
+
+        }
+           
             
             //Console.WriteLine($"Welcome to the Space Convoy. What is your name?");
             //string playerName = Console.ReadLine();
@@ -43,7 +42,7 @@ namespace SpaceConvoy
             //    shipOne.OneTurnResourcesCreated();
             //    shipOne.ToString();
             //}
-        }
+        
 
     }
 }

@@ -14,8 +14,7 @@ namespace SpaceConvoy.Models
         public static void RunTurn()
         {
             Thread.Sleep(TimeSpan.FromSeconds(5));
-            Console.WriteLine("Hello World");
-            
+            Console.WriteLine("One Tick");
             //Increment systems method call
             IncrementSystems();
         }

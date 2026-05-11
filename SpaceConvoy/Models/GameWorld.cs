@@ -1,44 +1,53 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Text;
 
 namespace SpaceConvoy.Models
 {
-    internal static class GameWorld //Tracks the existence of items within universe
+    public static class GameWorld //Tracks the existence of items within universe
     {
         //Fields
-        //Location startCoord = new Location(0,0);
+        //private Location startCoord = new Location(0,0);
         
 
-        //Location endCoord = new Location(10,0);
+        //private Location endCoord = new Location(10,0);
 
 
 
         //Properties
         public static int Xcoord {  get; set; }
         public static int Ycoord { get; set; } 
-        public static Location StartCoord { get; }
-        public static Location EndCoord { get; set; }
+        public static Location StartCoord { get; } = new Location(0,0);
+        public static Location EndCoord { get; set; } = new Location(2,0); 
         public static List<Ship> Ship_List { get; set; } = new List<Ship>();
+        public static GameState State { get; set; }
 
 
 
         //Constructor
         //Methods
-        //Ship creator method
-        //    Includes a list which all ships are added to
         public static void CreateShip(string shipName)
         {
             Ship ship = new Ship(shipName);
             Ship_List.Add(ship);
+            Console.WriteLine("Ship Created successfully");
         }
 
         public static void DestroyShip(Ship ship)
         {
             Ship_List.Remove(ship);
         }
-        //Ship destroyer method
-        //    removes ships from list
         //Planet creater method
+        public static void EndGameConditionCheck()
+        {
+            foreach (Ship ship in Ship_List)
+            {
+                if (ship.Location.XCoord == EndCoord.XCoord)
+                {
+                    RunGame.State = GameState.Finished;
+                }
+            }
+        }
     }
 }
