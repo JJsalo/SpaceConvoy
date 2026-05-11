@@ -13,7 +13,6 @@ namespace SpaceConvoy.Models
        
 
         //Properties
-        public string ShipName {  get; set; }
         public int Health { get; set; }
         public Food Food { get; set; }
         
@@ -28,18 +27,16 @@ namespace SpaceConvoy.Models
         public List<Resources> Resource_List { get; set; }
 
         //Constructor
-        public Ship(string shipName)
+        public Ship()
         {
             this.Power = new Power(100);
             this.Food = new Food(100);
             this.Crew = new Crew(100);
             this.Colonists = new Colonists(100);
             this.ConstructionMaterials = new ConstructionMaterials(100);
-            this.ShipName = shipName;
             this.Health = 100;
             this.Location = new Location(0, 0);
-
-           this.Resource_List = new List<Resources> { this.Power, this.Food, this.Crew, this.Colonists, this.ConstructionMaterials };
+            this.Resource_List = new List<Resources> { this.Power, this.Food, this.Crew, this.Colonists, this.ConstructionMaterials };
         }
            
         //Methods

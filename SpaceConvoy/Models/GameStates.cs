@@ -4,6 +4,6 @@ using System.Text;
 
 namespace SpaceConvoy.Models
 {
-    public enum GameState { Pause, Running, Finished}  
+    public enum GameState { StartMenu, Pause, Running, Finished}  
     
 }

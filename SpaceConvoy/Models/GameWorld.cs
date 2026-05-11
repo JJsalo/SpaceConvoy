@@ -29,7 +29,7 @@ namespace SpaceConvoy.Models
         //Methods
         public static void CreateShip(string shipName)
         {
-            Ship ship = new Ship(shipName);
+            Ship ship = new Ship();
             Ship_List.Add(ship);
             Console.WriteLine("Ship Created successfully");
         }

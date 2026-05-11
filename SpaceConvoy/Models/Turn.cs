@@ -11,13 +11,13 @@ namespace SpaceConvoy.Models
         //Properties
         public static int TickCounter {  get; set; }
         //Methods
-        public static void RunTurn()
-        {
-            Thread.Sleep(TimeSpan.FromSeconds(5));
-            Console.WriteLine("One Tick");
-            //Increment systems method call
-            IncrementSystems();
-        }
+        //public static void RunTurn()                       Used for the Persistant gameworld with timer advanced system
+        //{
+        //    //Thread.Sleep(TimeSpan.FromSeconds(5));
+        //    Console.WriteLine("One Tick");
+        //    //Increment systems method call
+        //    IncrementSystems();
+        //}
 
         public static void IncrementSystems()
         {
@@ -33,6 +33,13 @@ namespace SpaceConvoy.Models
                 }
 
             }
+        }
+
+        public static void AdvanceTurn()
+        {
+            TickCounter += 1;
+            IncrementSystems();
+
         }
 
     }

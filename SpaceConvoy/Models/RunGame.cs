@@ -13,14 +13,17 @@ namespace SpaceConvoy.Models
         public static void GameRun()
         {
             GameWorld.CreateShip("shipOne");
-            State = GameState.Running;
+            State = GameState.StartMenu;
             while (State != GameState.Finished)
             {
                 
                 switch (RunGame.State)
                 {
-                    case GameState.Running:
-                        Turn.RunTurn();
+                    case GameState.StartMenu:
+                        UIDisplay.DisplayStartMenu();
+                        ConsoleKeyInfo input = Console.ReadKey();
+                        PlayerInputParse.StartMenuParse(input);
+                        //Turn.RunTurn(); Change to advance turn method upon selection
                         GameWorld.EndGameConditionCheck();
                         break;
 
