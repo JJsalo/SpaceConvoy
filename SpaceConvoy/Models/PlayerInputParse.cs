@@ -10,29 +10,29 @@ namespace SpaceConvoy.Models
        public static int SelectedIndex {  get; set; }
 
         //Methods
-        public static int StartMenuParse(ConsoleKeyInfo key)
+        public static void StartMenuParse(ConsoleKeyInfo key)
         {
             switch (key.Key)
             {
                 case ConsoleKey.D1:
-                    SelectedIndex = 0;
+                    RunGame.State = GameState.NewGameMenu;
                     break;
                 case ConsoleKey.D2:
-                    SelectedIndex = 1;
+                    RunGame.State = GameState.LoadScreen; 
                     break;
                 case ConsoleKey.D3:
-                    SelectedIndex = 2;
+                    RunGame.State = GameState.ExitScreen;
                     break;
                 default:
                     break;
 
             }
-            return SelectedIndex;
+           
         }
         
         public static void NewGameParse()
         {
-
+            
         }
 
     }

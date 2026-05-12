@@ -20,15 +20,14 @@ namespace SpaceConvoy.Models
                 switch (RunGame.State)
                 {
                     case GameState.StartMenu:
-                        UIDisplay.DisplayStartMenu();
-                        ConsoleKeyInfo input = Console.ReadKey();
+                        MainMenuScreen.DisplayBanner();
+                        ConsoleKeyInfo input = Console.ReadKey(true);
                         PlayerInputParse.StartMenuParse(input);
                         //Turn.RunTurn(); Change to advance turn method upon selection
-                        GameWorld.EndGameConditionCheck();
                         break;
 
-                    case GameState.Pause:
-                        //
+                    case GameState.NewGameMenu:
+                        UIDisplay.DisplayNewGameMenu();
                         break;
                 }
             }
