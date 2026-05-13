@@ -14,21 +14,26 @@ namespace SpaceConvoy.Models
         {
             GameWorld.CreateShip("shipOne");
             State = GameState.StartMenu;
+            int counter = 0;
+            MainMenuScreen mainMenu = new MainMenuScreen();
             while (State != GameState.Finished)
             {
                 
                 switch (RunGame.State)
                 {
                     case GameState.StartMenu:
-                        MainMenuScreen.DisplayBanner();
-                        ConsoleKeyInfo input = Console.ReadKey(true);
-                        PlayerInputParse.StartMenuParse(input);
+                        
+                        ConsoleKeyInfo key = Console.ReadKey(true);
+                        mainMenu.Parse(key);
+                        mainMenu.DisplayOptions();
+                        Console.WriteLine(counter++);
                         //Turn.RunTurn(); Change to advance turn method upon selection
                         break;
 
                     case GameState.NewGameMenu:
-                        UIDisplay.DisplayNewGameMenu();
+                        //Create logic for new game menu
                         break;
+                    //Create remaining gamestates
                 }
             }
 

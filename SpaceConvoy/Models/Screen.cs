@@ -6,24 +6,25 @@ namespace SpaceConvoy.Models
 {
     public abstract class Screen
     {
+        //Fields
+        private static string topBanner = "+===========================================+";
+        private static int bannerLength = TopBanner.Length;
         //Properties
+        public static string TopBanner {  get { return topBanner; } }
+        public static int BannerLength { get { return bannerLength; } }
         public virtual string Title { get; }
         //Methods
-        public void DisplayBanner()
-        {
-            Console.WriteLine($"+===========================================+");
-            Console.WriteLine($"|           Console Command Center          |");
-            Console.WriteLine($"|                 {this.Title}              |");
-            Console.WriteLine($"+===========================================+");
-        }
-        public virtual void Display()
+        public abstract void DisplayBanner();
+      
+        public virtual void DisplayMain()
         {
 
         }
         
         public virtual void Parse()
+            
         {
-
+            
         }
     }
 }

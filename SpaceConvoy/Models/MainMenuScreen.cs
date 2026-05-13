@@ -1,5 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.Design;
+using System.Runtime.CompilerServices;
 using System.Text;
 
 namespace SpaceConvoy.Models
@@ -8,12 +10,107 @@ namespace SpaceConvoy.Models
     {
         //Fields
         private string title = "Main Menu";
+        
+       
         //Properties
         public override string Title {  get { return title; } }
+        public string PlayerInput { get; set; }
+        public int SelectedIndex { get; set; }
+
         //Methods
-        public override void Display()
+
+        public override void DisplayBanner()
         {
-            
+            string topBanner = "+===========================================+";
+            Console.WriteLine(topBanner);
+            Console.WriteLine($"|           Console Command Center          |");
+            Console.WriteLine($"|                 {this.Title}                 |");  //Need better solution for this
+            Console.WriteLine($"+===========================================+");
+
         }
+
+        public void DisplayOptions()
+        {
+            switch (this.SelectedIndex)
+            {
+                case 0:
+                    Console.Clear();
+                    this.DisplayBanner();
+                    Console.Write($"|");
+                    Console.BackgroundColor = ConsoleColor.Green;
+                    Console.Write($"1) Start New Game");
+                    Console.ResetColor();
+                    Console.Write("                          |\n");
+                    OptionTwo();
+                    OptionThree();
+                    break;
+                case 1:
+                    Console.Clear();
+                    this.DisplayBanner();
+                    OptionOne();
+                    Console.Write($"|");
+                    Console.BackgroundColor = ConsoleColor.Green;
+                    Console.Write($"2) Continue Saved Game");
+                    Console.ResetColor();
+                    Console.Write("                     |\n");
+                    OptionThree();
+                    break;
+                case 2:
+                    Console.Clear();
+                    this.DisplayBanner();
+                    OptionOne();
+                    OptionTwo();
+                    Console.Write($"|");
+                    Console.BackgroundColor = ConsoleColor.Green;
+                    Console.Write($"3) Exit");
+                    Console.ResetColor();
+                    Console.Write("                                    |\n");
+                    break;
+                default:
+                    break;
+            }
+
+        }
+
+        public void Parse(ConsoleKeyInfo key)
+        {
+                        
+            switch (key.Key)
+            {
+                case ConsoleKey.UpArrow:
+                    this.SelectedIndex = (this.SelectedIndex - 1 + 3) % 3;
+                    break;
+                    
+                case ConsoleKey.DownArrow:
+                    this.SelectedIndex = (this.SelectedIndex + 1 + 3) % 3;
+                    break;
+                case ConsoleKey.D1:
+                    this.SelectedIndex = 0;
+                    break;
+                case ConsoleKey.D2:
+                    this.SelectedIndex = 1;
+                    break;
+                case ConsoleKey.D3:
+                    this.SelectedIndex = 2;
+                    break;
+            }
+        }
+
+        public void OptionOne()
+        {
+            Console.WriteLine($"|1) Start New Game                          |");
+        }
+        public void OptionTwo()
+        {
+            Console.WriteLine($"|2) Continue Saved Game                     |");
+        }
+        public void OptionThree()
+        {
+            Console.WriteLine($"|3) Exit                                    |");
+        }
+
+
+
+
     }
 }
