@@ -28,7 +28,6 @@ namespace SpaceConvoy.Models
             Console.WriteLine($"+===========================================+");
 
         }
-
         public void DisplayOptions()
         {
             switch (this.SelectedIndex)
@@ -43,6 +42,7 @@ namespace SpaceConvoy.Models
                     Console.Write("                          |\n");
                     OptionTwo();
                     OptionThree();
+
                     break;
                 case 1:
                     Console.Clear();
@@ -93,6 +93,11 @@ namespace SpaceConvoy.Models
                 case ConsoleKey.D3:
                     this.SelectedIndex = 2;
                     break;
+                case ConsoleKey.Enter:
+                    Console.WriteLine(this.SelectedIndex);
+                    this.SelectOption();
+                    break;
+
             }
         }
 
@@ -107,6 +112,24 @@ namespace SpaceConvoy.Models
         public void OptionThree()
         {
             Console.WriteLine($"|3) Exit                                    |");
+        }
+
+        public void SelectOption()
+        {
+            switch (this.SelectedIndex)
+            {
+                case 0:
+                    GameWorld.State = GameState.NewGameMenu;
+                    break;
+                case 1:
+                    GameWorld.State = GameState.LoadScreen;
+                    break;
+                case 2:
+                    GameWorld.State = GameState.ExitScreen;
+                    break;
+                default:
+                    break;
+            }
         }
 
 

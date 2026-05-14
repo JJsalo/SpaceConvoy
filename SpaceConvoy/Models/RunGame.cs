@@ -16,6 +16,7 @@ namespace SpaceConvoy.Models
             State = GameState.StartMenu;
             int counter = 0;
             MainMenuScreen mainMenu = new MainMenuScreen();
+            NewGameScreen newGame = new NewGameScreen();
             while (State != GameState.Finished)
             {
                 
@@ -31,7 +32,9 @@ namespace SpaceConvoy.Models
                         break;
 
                     case GameState.NewGameMenu:
-                        //Create logic for new game menu
+
+                        newGame.DisplayBanner();
+                        newGame.DisplayOptions();
                         break;
                     //Create remaining gamestates
                 }
