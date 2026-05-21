@@ -4,7 +4,7 @@ using System.Text;
 
 namespace SpaceConvoy.Models
 {
-    public static class UIDisplay
+    public static class UIDisplay //Display now comes from specific instances
     {
         //methods
         public static void DisplayStartMenu()

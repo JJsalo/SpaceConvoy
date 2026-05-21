@@ -45,7 +45,7 @@ namespace SpaceConvoy.Models
             {
                 if (ship.Location.XCoord == EndCoord.XCoord)
                 {
-                    RunGame.State = GameState.Finished;
+                    GameWorld.State = GameState.Finished;
                 }
             }
         }

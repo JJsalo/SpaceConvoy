@@ -30,42 +30,7 @@ namespace SpaceConvoy.Models
         {
             switch (this.SelectedIndex)
             {
-                case 0:
-                    Console.Clear();
-                    this.DisplayBanner();
-                    Console.Write($"|");
-                    Console.BackgroundColor = ConsoleColor.Green;
-                    Console.Write($"1) Start New Game");
-                    Console.ResetColor();
-                    Console.Write("                          |\n");
-                    OptionTwo();
-                    OptionThree();
-                    break;
-                case 1:
-                    Console.Clear();
-                    this.DisplayBanner();
-                    OptionOne();
-                    Console.Write($"|");
-                    Console.BackgroundColor = ConsoleColor.Green;
-                    Console.Write($"2) Continue Saved Game");
-                    Console.ResetColor();
-                    Console.Write("                     |\n");
-                    OptionThree();
-                    break;
-                case 2:
-                    Console.Clear();
-                    this.DisplayBanner();
-                    OptionOne();
-                    OptionTwo();
-                    Console.Write($"|");
-                    Console.BackgroundColor = ConsoleColor.Green;
-                    Console.Write($"3) Exit");
-                    Console.ResetColor();
-                    Console.Write("                                    |\n");
-                    break;
-                default:
-                    break;
-            }
+            }            
 
         }
 
@@ -92,6 +57,9 @@ namespace SpaceConvoy.Models
                 case ConsoleKey.D3:
                     this.SelectedIndex = 2;
                     break;
+                case ConsoleKey.Enter:
+                    this.SelectOption();
+                    break;
             }
         }
 
@@ -112,6 +80,24 @@ namespace SpaceConvoy.Models
         public void OptionFour()
         {
             Console.WriteLine($"|4) Return                                  |");
+        }
+
+        public void SelectOption()
+        {
+            switch (this.SelectedIndex)
+            {
+                case 0:
+                    GameWorld.State = GameState.NewGameMenu;
+                    break;
+                case 1:
+                    GameWorld.State = GameState.LoadScreen;
+                    break;
+                case 2:
+                    GameWorld.State = GameState.ExitScreen;
+                    break;
+                default:
+                    break;
+            }
         }
 
     }

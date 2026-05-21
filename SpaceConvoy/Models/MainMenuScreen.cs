@@ -79,22 +79,27 @@ namespace SpaceConvoy.Models
             {
                 case ConsoleKey.UpArrow:
                     this.SelectedIndex = (this.SelectedIndex - 1 + 3) % 3;
+                    //Console.WriteLine(this.SelectedIndex);
                     break;
                     
                 case ConsoleKey.DownArrow:
                     this.SelectedIndex = (this.SelectedIndex + 1 + 3) % 3;
+                    //Console.WriteLine(this.SelectedIndex);
                     break;
                 case ConsoleKey.D1:
                     this.SelectedIndex = 0;
+                    //Console.WriteLine(this.SelectedIndex);
                     break;
                 case ConsoleKey.D2:
                     this.SelectedIndex = 1;
+                    //Console.WriteLine(this.SelectedIndex);
                     break;
                 case ConsoleKey.D3:
                     this.SelectedIndex = 2;
+                    //Console.WriteLine(this.SelectedIndex);
                     break;
                 case ConsoleKey.Enter:
-                    Console.WriteLine(this.SelectedIndex);
+                    //Console.WriteLine("Pressed enter");
                     this.SelectOption();
                     break;
 

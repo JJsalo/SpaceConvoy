@@ -6,33 +6,30 @@ namespace SpaceConvoy.Models
 {
     public class RunGame
     {
-        public static GameState State { get; set; }
+        //public static GameState State { get; set; }
 
         //Methods
         //Run game loop
         public static void GameRun()
         {
             GameWorld.CreateShip("shipOne");
-            State = GameState.StartMenu;
+            GameWorld.State = GameState.StartMenu;
             int counter = 0;
             MainMenuScreen mainMenu = new MainMenuScreen();
-            NewGameScreen newGame = new NewGameScreen();
-            while (State != GameState.Finished)
+            NewGameScreen newGame = new NewGameScreen(); //Can this be moved to point where new game is created?
+            while (GameWorld.State != GameState.Finished)
             {
                 
-                switch (RunGame.State)
+                switch (GameWorld.State)
                 {
                     case GameState.StartMenu:
                         
                         ConsoleKeyInfo key = Console.ReadKey(true);
                         mainMenu.Parse(key);
                         mainMenu.DisplayOptions();
-                        Console.WriteLine(counter++);
-                        //Turn.RunTurn(); Change to advance turn method upon selection
                         break;
 
                     case GameState.NewGameMenu:
-
                         newGame.DisplayBanner();
                         newGame.DisplayOptions();
                         break;
