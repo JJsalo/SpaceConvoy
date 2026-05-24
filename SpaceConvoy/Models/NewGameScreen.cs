@@ -28,9 +28,12 @@ namespace SpaceConvoy.Models
         }
         public void DisplayOptions()
         {
-            switch (this.SelectedIndex)
-            {
-            }            
+            Console.Clear();
+            this.DisplayBanner();
+            this.OptionOne();
+            this.OptionTwo();
+            this.OptionThree();
+            this.OptionFour();
 
         }
 
@@ -42,20 +45,17 @@ namespace SpaceConvoy.Models
             switch (key.Key)
             {
                 case ConsoleKey.UpArrow:
-                    this.SelectedIndex = (this.SelectedIndex - 1 + 3) % 3;
+                    this.SelectedIndex = (this.SelectedIndex - 1 + 2) % 2;
                     break;
 
                 case ConsoleKey.DownArrow:
-                    this.SelectedIndex = (this.SelectedIndex + 1 + 3) % 3;
+                    this.SelectedIndex = (this.SelectedIndex + 1 + 2) % 2;
                     break;
                 case ConsoleKey.D1:
                     this.SelectedIndex = 0;
                     break;
                 case ConsoleKey.D2:
                     this.SelectedIndex = 1;
-                    break;
-                case ConsoleKey.D3:
-                    this.SelectedIndex = 2;
                     break;
                 case ConsoleKey.Enter:
                     this.SelectOption();
@@ -65,21 +65,35 @@ namespace SpaceConvoy.Models
 
         public void OptionOne()
         {
-            Console.Write($"|1) Player Name:");
-            Console.Read();
+            if (GameWorld.PlayerName is null)
+            {
+                Console.Write($"Player Name:");
+                GameWorld.PlayerName = Console.ReadLine();
+            }
+            else
+            {
+                Console.WriteLine($"|Player Name: {GameWorld.PlayerName}     ");
+            }
         }
         public void OptionTwo()
         {
-            Console.Write($"|2) Game World Name:                     |");
-            Console.Read();
+            if (GameWorld.GameName is null)
+            {
+                Console.Write($"Game File Name:");
+                GameWorld.GameName = Console.ReadLine();
+            }
+            else
+            {
+                Console.WriteLine($"|Game File Name: {GameWorld.GameName}     ");
+            }
         }
         public void OptionThree()
         {
-            Console.WriteLine($"|3) Start Game                                  |");
+            Console.WriteLine($"|1) Start Game                                  |");
         }
         public void OptionFour()
         {
-            Console.WriteLine($"|4) Return                                  |");
+            Console.WriteLine($"|2) Return                                  |");
         }
 
         public void SelectOption()
@@ -87,18 +101,16 @@ namespace SpaceConvoy.Models
             switch (this.SelectedIndex)
             {
                 case 0:
-                    GameWorld.State = GameState.NewGameMenu;
+                    GameWorld.State = GameState.Running;
                     break;
                 case 1:
-                    GameWorld.State = GameState.LoadScreen;
-                    break;
-                case 2:
-                    GameWorld.State = GameState.ExitScreen;
+                    GameWorld.State = GameState.StartMenu;
                     break;
                 default:
                     break;
             }
         }
+        
 
     }
 }

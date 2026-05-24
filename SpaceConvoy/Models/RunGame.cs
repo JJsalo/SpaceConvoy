@@ -23,7 +23,7 @@ namespace SpaceConvoy.Models
                 switch (GameWorld.State)
                 {
                     case GameState.StartMenu:
-                        
+
                         ConsoleKeyInfo key = Console.ReadKey(true);
                         mainMenu.Parse(key);
                         mainMenu.DisplayOptions();
@@ -31,7 +31,9 @@ namespace SpaceConvoy.Models
 
                     case GameState.NewGameMenu:
                         newGame.DisplayBanner();
+                        ConsoleKeyInfo newGameKey = Console.ReadKey(true);
                         newGame.DisplayOptions();
+                        newGame.Parse(newGameKey);
                         break;
                     //Create remaining gamestates
                 }

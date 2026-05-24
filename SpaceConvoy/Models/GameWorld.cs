@@ -23,6 +23,9 @@ namespace SpaceConvoy.Models
         public static List<Ship> Ship_List { get; set; } = new List<Ship>();
         public static GameState State { get; set; }
 
+        public static string PlayerName { get; set; }
+        public static string GameName { get; set; }
+
 
 
         //Constructor
@@ -31,7 +34,6 @@ namespace SpaceConvoy.Models
         {
             Ship ship = new Ship();
             Ship_List.Add(ship);
-            Console.WriteLine("Ship Created successfully");
         }
 
         public static void DestroyShip(Ship ship)
