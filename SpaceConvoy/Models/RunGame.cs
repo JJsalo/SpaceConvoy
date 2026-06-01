@@ -17,23 +17,28 @@ namespace SpaceConvoy.Models
             int counter = 0;
             MainMenuScreen mainMenu = new MainMenuScreen();
             NewGameScreen newGame = new NewGameScreen(); //Can this be moved to point where new game is created?
+            GamePlayScreen gamePlay = new GamePlayScreen();
             while (GameWorld.State != GameState.Finished)
             {
                 
                 switch (GameWorld.State)
                 {
                     case GameState.StartMenu:
-
-                        ConsoleKeyInfo key = Console.ReadKey(true);
-                        mainMenu.Parse(key);
+                        //ConsoleKeyInfo key = Console.ReadKey(true);
                         mainMenu.DisplayOptions();
+                        mainMenu.Parse();
                         break;
 
                     case GameState.NewGameMenu:
-                        newGame.DisplayBanner();
-                        ConsoleKeyInfo newGameKey = Console.ReadKey(true);
+                        //ConsoleKeyInfo newGameKey = Console.ReadKey(true);          
                         newGame.DisplayOptions();
-                        newGame.Parse(newGameKey);
+                        newGame.Parse();
+                        break;
+                    case GameState.Running:
+                        Console.Clear();
+                        gamePlay.DisplayBanner();
+                        gamePlay.DisplayOptions();
+                        Console.ReadLine();
                         break;
                     //Create remaining gamestates
                 }

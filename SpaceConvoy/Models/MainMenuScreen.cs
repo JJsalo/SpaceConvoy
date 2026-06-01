@@ -10,6 +10,8 @@ namespace SpaceConvoy.Models
     {
         //Fields
         private string title = "Main Menu";
+
+        private int selectedIndex = 0;
         
        
         //Properties
@@ -19,6 +21,22 @@ namespace SpaceConvoy.Models
 
         //Methods
 
+        protected static int origRow;
+        protected static int origCol;
+
+        protected static void WriteAt(string s, int x, int y)
+        {
+            try
+            {
+                Console.SetCursorPosition(origCol + x, origRow + y);
+                Console.Write(s);
+            }
+            catch (ArgumentOutOfRangeException e)
+            {
+                Console.Clear();
+                Console.WriteLine(e.Message);
+            }
+        }
         public override void DisplayBanner()
         {
             string topBanner = "+===========================================+";
@@ -66,14 +84,14 @@ namespace SpaceConvoy.Models
                     Console.ResetColor();
                     Console.Write("                                    |\n");
                     break;
-                default:
-                    break;
+
             }
 
         }
 
-        public void Parse(ConsoleKeyInfo key)
+        public void Parse()
         {
+            ConsoleKeyInfo key = Console.ReadKey(true);
                         
             switch (key.Key)
             {

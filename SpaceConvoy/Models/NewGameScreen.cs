@@ -8,6 +8,7 @@ namespace SpaceConvoy.Models
     {
         //Fields
         private string title = "New Game";
+        private int selectedIndex = 0;
         //private List<Action> functionList = new List<Action>(OptionOne(),);
         //Properties
         public override string Title { get { return title; } }
@@ -32,17 +33,47 @@ namespace SpaceConvoy.Models
             this.DisplayBanner();
             this.OptionOne();
             this.OptionTwo();
-            this.OptionThree();
-            this.OptionFour();
+            switch (this.SelectedIndex)
+            {
+                case 0:
+                    Console.Clear();
+                    this.DisplayBanner();
+                    this.OptionOne();
+                    this.OptionTwo();
+                    Console.Write($"|");
+                    Console.BackgroundColor = ConsoleColor.Green;
+                    Console.WriteLine($"1) Start Game");
+                    Console.ResetColor();
+                    //Console.WriteLine("|");
+                    this.OptionFour();
+                    break;
+                case 1:
+                    Console.Clear();
+                    this.DisplayBanner();
+                    this.OptionOne();
+                    this.OptionTwo();
+                    this.OptionThree();
+                    Console.Write($"|");
+                    Console.BackgroundColor = ConsoleColor.Green;
+                    Console.Write($"2) Return");
+                    Console.ResetColor();
+                    
+                    break;
+
+
+
+            }
+            
 
         }
 
         
 
-        public void Parse(ConsoleKeyInfo key)
+        public void Parse()
         {
+            ConsoleKeyInfo newKey = Console.ReadKey(true);
 
-            switch (key.Key)
+            switch (newKey.Key)
             {
                 case ConsoleKey.UpArrow:
                     this.SelectedIndex = (this.SelectedIndex - 1 + 2) % 2;
