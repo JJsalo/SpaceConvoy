@@ -11,14 +11,14 @@ namespace SpaceConvoy.Models
     {
         //Fields
 
-
+        
         protected static int origRow;
         protected static int origCol;
         
-        //Properties
+        //Properties 
         public string Title {  get; set; }
         public List<string> OptionList { get; set; } = new List<string> {"Increase Speed", "Decrease Speed", "Access Build List", "Next Turn"};
-
+        public int SelectedIndex { get; set; } = 1;
 
        public override void DisplayBanner()
         {
@@ -31,16 +31,61 @@ namespace SpaceConvoy.Models
         }
 
         public void DisplayOptions()
-        {
+        {   
+            Console.Clear();
+            this.DisplayBanner();
+            
             for (int i = 0; i < this.OptionList.Count; i++)
             {
-                Console.WriteLine($"|{i+1}:{this.OptionList[i]}");
+                if (i == this.SelectedIndex)
+                { 
+                    Console.Write($"|");
+                    Console.BackgroundColor = ConsoleColor.Green;
+                    Console.WriteLine($"|{i+1}:{this.OptionList[i]}");
+                    Console.ResetColor();
+                }
+                else
+                { 
+                    Console.WriteLine($"|{i+1}:{this.OptionList[i]}");
+                }
             }
         }
 
         public void SelectOption()
         {
+            ConsoleKeyInfo key = Console.ReadKey(true);
+            switch (key.Key)
+            {
+                case ConsoleKey.UpArrow:
+                    this.SelectedIndex = (this.SelectedIndex - 1 + this.OptionList.Count) % this.OptionList.Count;
+                    //Console.WriteLine(this.SelectedIndex);
+                    break;
+                    
+                case ConsoleKey.DownArrow:
+                    this.SelectedIndex = (this.SelectedIndex + 1 + this.OptionList.Count) % this.OptionList.Count;
+                    //Console.WriteLine(this.SelectedIndex);
+                    break;
+                case ConsoleKey.D1:
+                    this.SelectedIndex = 0;
+                    //Console.WriteLine(this.SelectedIndex);
+                    break;
+                case ConsoleKey.D2:
+                    this.SelectedIndex = 1;
+                    //Console.WriteLine(this.SelectedIndex);
+                    break;
+                case ConsoleKey.D3:
+                    this.SelectedIndex = 2;
+                    //Console.WriteLine(this.SelectedIndex);
+                    break;
+                case ConsoleKey.D4:
+                    this.SelectedIndex = 3;
+                    break;
+                case ConsoleKey.Enter:
+                    //Console.WriteLine("Pressed enter");
+                    this.SelectOption();
+                    break;
 
+            }
         }
 
         //protected static void WriteAt(string s, int x, int y)

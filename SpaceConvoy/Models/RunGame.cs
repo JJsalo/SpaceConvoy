@@ -35,10 +35,8 @@ namespace SpaceConvoy.Models
                         newGame.Parse();
                         break;
                     case GameState.Running:
-                        Console.Clear();
-                        gamePlay.DisplayBanner();
                         gamePlay.DisplayOptions();
-                        Console.ReadLine();
+                        gamePlay.SelectOption();
                         break;
                     //Create remaining gamestates
                 }
