@@ -49,5 +49,7 @@ namespace SpaceConvoy.Models
         {
             Console.WriteLine($"You have moved to {this.XCoord}, {this.YCoord}");
         }
+
+        
     }
 }

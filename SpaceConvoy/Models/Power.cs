@@ -9,6 +9,7 @@ namespace SpaceConvoy.Models
         //Fields
         
         //Properties
+        public int PowerLevel {  get; set; }
         
 
         //Constructor
